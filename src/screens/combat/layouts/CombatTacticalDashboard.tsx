@@ -88,9 +88,9 @@ const styles = StyleSheet.create({
     minHeight: 0,
     width: '100%',
     paddingTop: 2,
-    paddingBottom: 10,
+    paddingBottom: 16,
     paddingHorizontal: 10,
-    // Shared baseline with command dock / End Turn (~8–12px from viewport edge).
+    // Shared baseline with command dock / End Turn — keep clear of the window edge.
     justifyContent: 'flex-end',
   },
   deckPanel: {
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
     minHeight: 0,
     width: '100%',
     paddingTop: 0,
-    paddingBottom: 10,
+    paddingBottom: 16,
     paddingRight: 8,
     paddingLeft: 4,
     overflow: 'visible',

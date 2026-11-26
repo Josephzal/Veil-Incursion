@@ -11,7 +11,6 @@ import ContractBoardPanel from '../components/hub/ContractBoardPanel';
 import BlackMarketHubPanel from '../components/hub/BlackMarketHubPanel';
 import LoadoutHubPanel from '../components/hub/LoadoutHubPanel';
 import { snapshotWeaponForRun } from '../data/weaponRunState';
-import { canDeployWithRequisition } from '../data/requisitionAccountNormalize';
 import DevTestHubPanel from '../components/hub/DevTestHubPanel';
 import TerminalHubLayout from '../components/layout/TerminalHubLayout';
 import TerminalSafeArea from '../components/TerminalSafeArea';
@@ -52,13 +51,6 @@ export default function OverworldHubScreen(): React.JSX.Element {
 
   const handleInitiateDeepDive = useCallback(() => {
     if (launchingIncursion) return;
-    if (!canDeployWithRequisition(account)) {
-      appendHubLog(
-        '>> DESCENT BLOCKED — SELECT ONE EXPEDITION REQUISITION IN LOADOUT.',
-      );
-      setTerminalView('LOADOUT');
-      return;
-    }
     setLaunchingIncursion(true);
     unlockBgm();
 
@@ -114,7 +106,6 @@ export default function OverworldHubScreen(): React.JSX.Element {
     launchingIncursion,
     startScanning,
     startNewRun,
-    setTerminalView,
   ]);
 
   if (!hubReady) {

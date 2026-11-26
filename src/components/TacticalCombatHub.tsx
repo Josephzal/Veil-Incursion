@@ -14474,6 +14474,7 @@ const styles = StyleSheet.create({
     minHeight: 0,
     width: '100%',
     alignSelf: 'stretch',
+    justifyContent: 'flex-end',
     paddingHorizontal: 0,
     paddingTop: 0,
     paddingBottom: 0,
@@ -14509,6 +14510,7 @@ const styles = StyleSheet.create({
     minHeight: 0,
     width: '100%',
     position: 'relative',
+    justifyContent: 'flex-end',
     gap: 3,
     backgroundColor: 'transparent',
   },
@@ -14543,6 +14545,9 @@ const styles = StyleSheet.create({
     minHeight: 0,
     width: '100%',
     position: 'relative',
+    // Pack strips + deck against the console baseline so card feet / End Turn
+    // stay inside the viewport when the rail is taller than the dock band.
+    justifyContent: 'flex-end',
     // E.5V — single-row rail; keep callouts/tooltips from clipping at the deck edge.
     overflow: 'visible',
   },

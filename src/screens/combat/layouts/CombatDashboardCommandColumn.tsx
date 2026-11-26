@@ -22,13 +22,16 @@ const styles = StyleSheet.create({
     minHeight: 0,
     width: '100%',
     flexDirection: 'column',
-    justifyContent: 'flex-start',
+    // Dock the rail to the console baseline — top-align lets tall decks
+    // spill past the viewport bottom and clip End Turn / card feet.
+    justifyContent: 'flex-end',
     overflow: 'visible',
   },
   deckHost: {
     flex: 1,
     minHeight: 0,
     width: '100%',
+    justifyContent: 'flex-end',
     overflow: 'visible',
   },
 });

@@ -13,7 +13,6 @@ import { LANDSCAPE_PANEL_PADDING, LANDSCAPE_WELCOME_PRIMARY_RATIO } from '../con
 import { useImmersiveScreenPadding } from '../hooks/useImmersiveScreenPadding';
 import { useLandscapeMetrics } from '../hooks/useLandscapeMetrics';
 import { viewShadow } from '../utils/adaptiveStyles';
-import { canDeployWithRequisition } from '../data/requisitionAccountNormalize';
 
 export default function WelcomeScreen(): React.JSX.Element {
   const { theme, profile } = useTerminal();
@@ -24,10 +23,6 @@ export default function WelcomeScreen(): React.JSX.Element {
   const { account, commitDescentLoadout } = usePlayerAccount();
 
   const handleStartScan = () => {
-    if (!canDeployWithRequisition(account)) {
-      openSafehouse();
-      return;
-    }
     const committed = commitDescentLoadout();
     if (!committed) {
       openSafehouse();
